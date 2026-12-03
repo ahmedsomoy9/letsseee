@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-cream: #FBF7F2;
+  --color-ivory: #FFFDF9;
+  --color-blush: #F8EAEF;
+  --color-lavender: #EFEAF6;
+  --color-rose-dust: #B35672;
+  --color-rose-deep: #8F3D57;
+  --color-ink: #382128;
+  --color-ink-muted: #6C4E57;
+  --color-border-soft: #E8D7DD;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FBF7F2;
+    color: #382128;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #FBF7F2;
+    background-image:
+      radial-gradient(circle at 12% 14%, rgba(244, 219, 228, 0.55) 0%, transparent 42%),
+      radial-gradient(circle at 88% 20%, rgba(232, 224, 244, 0.55) 0%, transparent 45%),
+      radial-gradient(circle at 50% 85%, rgba(248, 232, 236, 0.45) 0%, transparent 50%);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+@keyframes floatPetal {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(var(--petal-drift, 32px), 108vh, 0) rotate(var(--petal-spin, 190deg));
+    opacity: 0;
+  }
+}
+
+@keyframes gentleSparkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes tearFall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(0, 120px, 0);
+    opacity: 0;
+  }
+}
+
+.animate-petal {
+  animation: floatPetal var(--petal-duration, 16s) linear infinite;
+  animation-delay: var(--petal-delay, 0s);
+}
+
+.animate-sparkle {
+  animation: gentleSparkle var(--sparkle-duration, 4s) ease-in-out infinite;
+  animation-delay: var(--sparkle-delay, 0s);
+}
+
+.animate-tear {
+  animation: tearFall var(--tear-duration, 3.2s) ease-in infinite;
+  animation-delay: var(--tear-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-petal,
+  .animate-sparkle,
+  .animate-tear {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

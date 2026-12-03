@@ -1,0 +1,6 @@
+{
+  "name": "A Little World Made For Nivrity",
+  "description": "A personal romantic scrapbook, funny photo story, and heartfelt letter made for Nivrity.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
